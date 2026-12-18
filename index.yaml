@@ -3,7 +3,25 @@ entries:
   f7t4jhub:
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.416291923Z"
+    created: "2026-12-18T14:37:04.641254841Z"
+    dependencies:
+    - name: f7t4jhub
+      repository: file://./f7t4jhub
+      version: 0.9.5-dev.21
+    - condition: reloader.reloader.enabled
+      name: reloader
+      repository: https://stakater.github.io/stakater-charts
+      version: v1.0.51
+    description: A Helm chart to Deploy JupyterHub with the FirecREST Spawner
+    digest: 8df12792e6e8219c6cd3f588a5541fbca175c35b0de5ff9011ddb4562ccd1719
+    name: f7t4jhub
+    type: application
+    urls:
+    - https://eth-cscs.github.io/firecrestspawner/f7t4jhub-0.9.5-dev.21.tgz
+    version: 0.9.5-dev.21
+  - apiVersion: v2
+    appVersion: 5.4.3
+    created: "2026-12-18T14:37:04.640059077Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -21,7 +39,7 @@ entries:
     version: 0.9.5-dev.20
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.412212199Z"
+    created: "2026-12-18T14:37:04.63783199Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -39,7 +57,7 @@ entries:
     version: 0.9.5-dev.18
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.410662279Z"
+    created: "2026-12-18T14:37:04.635878451Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -57,7 +75,7 @@ entries:
     version: 0.9.5-dev.17
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.409174997Z"
+    created: "2026-12-18T14:37:04.634806817Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -75,7 +93,7 @@ entries:
     version: 0.9.5-dev.16
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.407666204Z"
+    created: "2026-12-18T14:37:04.633619071Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -93,7 +111,7 @@ entries:
     version: 0.9.5-dev.15
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.406090636Z"
+    created: "2026-12-18T14:37:04.632508341Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -111,7 +129,7 @@ entries:
     version: 0.9.5-dev.14
   - apiVersion: v2
     appVersion: 5.4.3
-    created: "2026-08-27T08:06:41.403558468Z"
+    created: "2026-12-18T14:37:04.631253457Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -129,7 +147,7 @@ entries:
     version: 0.9.5-dev.12
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.400938209Z"
+    created: "2026-12-18T14:37:04.629680625Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -147,7 +165,7 @@ entries:
     version: 0.9.5-dev.11
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.398105198Z"
+    created: "2026-12-18T14:37:04.62852101Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -165,7 +183,7 @@ entries:
     version: 0.9.5-dev.10
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.43224232Z"
+    created: "2026-12-18T14:37:04.649814725Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -183,7 +201,7 @@ entries:
     version: 0.9.5-dev.9
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.429307068Z"
+    created: "2026-12-18T14:37:04.648386151Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -201,7 +219,7 @@ entries:
     version: 0.9.5-dev.8
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.426487122Z"
+    created: "2026-12-18T14:37:04.64702485Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -219,7 +237,7 @@ entries:
     version: 0.9.5-dev.7
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.422036902Z"
+    created: "2026-12-18T14:37:04.645976507Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -237,7 +255,7 @@ entries:
     version: 0.9.5-dev.6
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.420607938Z"
+    created: "2026-12-18T14:37:04.644945536Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -255,7 +273,7 @@ entries:
     version: 0.9.5-dev.5
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.419017342Z"
+    created: "2026-12-18T14:37:04.643869693Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -273,7 +291,7 @@ entries:
     version: 0.9.5-dev.4
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.417664481Z"
+    created: "2026-12-18T14:37:04.642459944Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -291,7 +309,7 @@ entries:
     version: 0.9.5-dev.3
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.413665939Z"
+    created: "2026-12-18T14:37:04.638959723Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -309,7 +327,7 @@ entries:
     version: 0.9.5-dev.2
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.395270534Z"
+    created: "2026-12-18T14:37:04.627462721Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -327,7 +345,7 @@ entries:
     version: 0.9.5-dev.1
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.392396437Z"
+    created: "2026-12-18T14:37:04.626448406Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -345,7 +363,7 @@ entries:
     version: 0.9.4
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.389377072Z"
+    created: "2026-12-18T14:37:04.625346088Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -363,7 +381,7 @@ entries:
     version: 0.9.3
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.387829366Z"
+    created: "2026-12-18T14:37:04.623629762Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -381,7 +399,7 @@ entries:
     version: 0.9.2
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.38645226Z"
+    created: "2026-12-18T14:37:04.622284337Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -399,7 +417,7 @@ entries:
     version: 0.9.1
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.385113866Z"
+    created: "2026-12-18T14:37:04.621295854Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -417,7 +435,7 @@ entries:
     version: 0.9.0
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.383791291Z"
+    created: "2026-12-18T14:37:04.6202794Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -435,7 +453,7 @@ entries:
     version: 0.8.6
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.382506167Z"
+    created: "2026-12-18T14:37:04.619288989Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -453,7 +471,7 @@ entries:
     version: 0.8.5
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.378714738Z"
+    created: "2026-12-18T14:37:04.618030229Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -471,7 +489,7 @@ entries:
     version: 0.8.4
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.376176018Z"
+    created: "2026-12-18T14:37:04.616605466Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -489,7 +507,7 @@ entries:
     version: 0.8.3
   - apiVersion: v2
     appVersion: 4.1.6
-    created: "2026-08-27T08:06:41.373673165Z"
+    created: "2026-12-18T14:37:04.615629152Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -507,7 +525,7 @@ entries:
     version: 0.8.2
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.371205508Z"
+    created: "2026-12-18T14:37:04.614655394Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -525,7 +543,7 @@ entries:
     version: 0.8.1
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.36847535Z"
+    created: "2026-12-18T14:37:04.613714711Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -543,7 +561,7 @@ entries:
     version: 0.8.0
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.365453821Z"
+    created: "2026-12-18T14:37:04.61268914Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -561,7 +579,7 @@ entries:
     version: 0.7.0
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.364214342Z"
+    created: "2026-12-18T14:37:04.611066029Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -579,7 +597,7 @@ entries:
     version: 0.6.2
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.362948403Z"
+    created: "2026-12-18T14:37:04.610012393Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -597,7 +615,7 @@ entries:
     version: 0.6.1
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.361740814Z"
+    created: "2026-12-18T14:37:04.6091415Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -615,7 +633,7 @@ entries:
     version: 0.6.0
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.360480987Z"
+    created: "2026-12-18T14:37:04.608212886Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -633,7 +651,7 @@ entries:
     version: 0.5.2
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.357686821Z"
+    created: "2026-12-18T14:37:04.606704141Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -651,7 +669,7 @@ entries:
     version: 0.5.1
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.355805571Z"
+    created: "2026-12-18T14:37:04.604363315Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -669,7 +687,7 @@ entries:
     version: 0.5.0
   - apiVersion: v2
     appVersion: 4.1.5
-    created: "2026-08-27T08:06:41.353435941Z"
+    created: "2026-12-18T14:37:04.602895648Z"
     dependencies:
     - name: f7t4jhub
       repository: file://./f7t4jhub
@@ -681,4 +699,4 @@ entries:
     urls:
     - https://eth-cscs.github.io/firecrestspawner/f7t4jhub-0.3.0.tgz
     version: 0.3.0
-generated: "2026-08-27T08:06:41.350760635Z"
+generated: "2026-12-18T14:37:04.601672939Z"

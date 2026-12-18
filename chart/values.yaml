@@ -284,6 +284,33 @@ f7t4jhub:
           </div>
         </div>
 
+      # User defined settings in the spawner's options form
+      userOptions:
+        partition: ""
+        reservation: ""
+        ngpus: 4
+        ngpus_default: 1
+        customContainerTab: true
+        customUenvTab: true
+        runtimes:
+          - label: "1h"
+            value: "1:00:00"
+          - label: "2h"
+            value: "2:00:00"
+          - label: "4h"
+            value: "4:00:00"
+          - label: "8h"
+            value: "8:00:00"
+        managedEnvs:
+          - id: "pytorch/pt-26.05-py3-jlab.sqsh"
+            name: "Pytorch 2.7.0"
+            desc: "NGC container image nvcr.io/nvidia/pytorch:26.05-py3"
+
+          - id: "uenv/prgenv-gnu/25.6:v2"
+            name: "PrgEnv-gnu/25.6 (uenv v2)"
+            desc: "GNU compilers and libraries"
+            view: "default"
+
     # Literal python code to add at the end of jupyterhub's configuration
     extraConfig: |
       c.JupyterHub.authenticate_prometheus = False

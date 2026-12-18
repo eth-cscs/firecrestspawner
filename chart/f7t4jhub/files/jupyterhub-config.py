@@ -251,3 +251,148 @@ c.JupyterHub.template_vars = {
 }
 
 {{ .Values.config.extraConfig }}
+
+
+_accounts_cache = {}
+
+async def get_accounts_cached(spawner, host, cache_ttl=3600):
+    now = time.time()
+    username = spawner.user.name
+
+    cached = _accounts_cache.get(username)
+
+    if (
+        cached is None
+        or now - cached["timestamp"] > cache_ttl
+    ):
+        client = await spawner.get_firecrest_client()
+        client.timeout = 10
+
+        accounts = await client.userinfo(host)
+
+        _accounts_cache[username] = {
+            "accounts": accounts,
+            "timestamp": now,
+        }
+
+    return _accounts_cache[username]["accounts"]
+
+
+async def get_accounts(spawner):
+    try:
+        host = spawner.get_req_subvars()['host']
+
+        info = await get_accounts_cached(spawner, host)
+
+        account = info['groups'][0]['name']
+        accountOptions = [{"id" : g["name"], "name": g["name"]} for g in info['groups']]
+
+        return accountOptions
+
+    except Exception as e:
+        spawner.log.error(e)
+
+        return []
+
+
+
+async def dynamic_options_form(spawner):
+    # software_list = [
+    #     {"id":'uenv/prgenv-gnu/25.6:v2', "name":'PrgEnv-gnu/25.6 (uenv v2)', "desc":'GNU compilers and libraries', "view":'default'},
+    #     {"id":'uenv/eobs-lab/1.3:v1', "name":'eobs-lab 1.3 (uenv v1)', "desc":'Earth Observations Lab JupyterHub uenv', "view": 'eobs'}
+    # ]
+
+    software_list = [
+    {{- range .Values.config.spawner.userOptions.managedEnvs }}
+        {{ . | toJson }},
+    {{- end }}
+    ]
+    env_selected = software_list[0]["id"]
+
+    # runtimes = [
+    #     { "label": "1h", "value": "1:00:00" },
+    #     { "label": "2h", "value": "2:00:00" },
+    #     { "label": "4h", "value": "4:00:00" },
+    #     { "label": "8h", "value": "8:00:00" },
+    # ]
+
+    runtimes = [
+    {{- range .Values.config.spawner.userOptions.runtimes }}
+        { "label": "{{ .label }}", "value": "{{ .value }}" },
+    {{- end }}
+    ]
+
+    # groups = [
+    #     { "id": "csstaff", "name": "csstaff" },
+    #     { "id": "jupyter", "name": "jupyter" },
+    #     { "id": "admin",   "name": "admin"   }
+    # ]
+
+    groups = await get_accounts(spawner)
+    try:
+        groups_selected = groups[0]["id"]
+    except:
+        groups_selected = ""
+
+    # groups = []
+    # groups_selected = ""
+
+    ngpus = {{ .Values.config.spawner.userOptions.ngpus }}
+    ngpus_default = {{ .Values.config.spawner.userOptions.ngpus_default }}
+
+    partition = "{{ .Values.config.spawner.userOptions.partition }}"
+
+    reservation = "{{ .Values.config.spawner.userOptions.reservation }}"
+
+    with open("/usr/local/share/jupyterhub/templates_cscs/spawner_options_form.html") as fp:
+        html = "".join(fp.readlines())
+
+    customContainerTab = {{ if .Values.config.spawner.userOptions.customContainerTab }}True{{ else }}False{{ end }}
+    customUenvTab = {{ if .Values.config.spawner.userOptions.customUenvTab }}True{{ else }}False{{ end }}
+
+    html = html.replace('// customContainerTab //', json.dumps(customContainerTab))
+    html = html.replace('// customUenvTab //', json.dumps(customUenvTab))
+    html = html.replace('// software //', json.dumps(software_list))
+    html = html.replace('// runtime //', json.dumps(runtimes))
+    html = html.replace('// ngpus_default //', json.dumps(ngpus_default))
+    html = html.replace('// ngpus //', json.dumps(list(range(1, ngpus + 1))))
+    html = html.replace('// partition //', json.dumps(partition))
+    html = html.replace('// groups //', json.dumps(groups))
+    html = html.replace('// groups_selected //', json.dumps(groups_selected))
+    html = html.replace('// reservation //', json.dumps(reservation))
+    html = html.replace('// env_selected //', json.dumps(env_selected))
+
+    return html
+
+
+
+
+c.Spawner.options_form = dynamic_options_form
+
+def refresh_user_hook(authenticator, user, auth_state):
+    if user.name == "{{ .Values.config.serviceAccountUsers | first }}" :
+        return True
+
+    return None
+
+c.OAuthenticator.refresh_user_hook = refresh_user_hook
+
+
+
+def spawner_options_form(formdata, spawner=None):
+    """Function to process the script flags `reservation` and
+    `constraint` since they could come from the `values.yaml` or
+    the options form.
+    """
+    reservation = formdata.get("reservation", [""])[0].strip()
+    constraint = formdata.get("constraint", [""])[0].strip()
+    if spawner is not None:
+        if not reservation or reservation == [""]:
+            formdata["reservation"] = [spawner.req_reservation]
+
+        if not constraint or constraint == [""]:
+            formdata["constraint"] = [spawner.req_constraint]
+
+    return formdata
+
+c.Spawner.options_from_form = spawner_options_form
